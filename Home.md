@@ -20,7 +20,7 @@ or
 * [hello_m.c](https://github.com/ferkad/gcc_workshop/blob/master/hello_m.c)
 
 ### 5. gprof: program performance measuring tool
-Compilation and linking have to be run with -pg parameter:
+Compilation and linking have to be run with -pg parameter:  
 `$ gcc -Wall -c -pg collatz.c`  
 `$ gcc -Wall -pg collatz.o`  
 After running generated executable profiling data is created gmon.out. Next gprof tool can be used:  
