@@ -18,3 +18,23 @@ or
 * [hello_fn.c](https://github.com/ferkad/gcc_workshop/blob/master/hello_fn.c)
 * [hello.h](https://github.com/ferkad/gcc_workshop/blob/master/hello.h)
 * [hello_m.c](https://github.com/ferkad/gcc_workshop/blob/master/hello_m.c)
+
+### 5. gprof: program performance measuring tool
+Compilation and linking have to be run with -pg parameter:
+`$ gcc -Wall -c -pg collatz.c`  
+`$ gcc -Wall -pg collatz.o`  
+After running generated executable profiling data is created gmon.out. Next gprof tool can be used:  
+`$ gprof a.out`  
+`Flat profile:`  
+`Each sample counts as 0.01 seconds.`  
+  `%   cumulative   self              self     total           `  
+ `time   seconds   seconds    calls  us/call  us/call  name    `  
+ `51.35      0.31     0.31   499999     0.63     1.15  nseq`  
+ `43.07      0.58     0.26 62135400     0.00     0.00  step`  
+  `4.97      0.61     0.03                             frame_dummy`  
+  `1.66      0.62     0.01                             main`  
+
+Note: The same binary file most likely generate different profiling data each time it is executed. Hence gprof might provide different results.
+
+Implementation of [Collatz Conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture) which is used for profiling purposes:
+* [collatz.c](https://github.com/ferkad/gcc_workshop/blob/master/collatz.c)
